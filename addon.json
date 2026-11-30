@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "addonId": "manus-webdev",
+  "version": "0.0.88",
+  "target": "windows-amd64",
+  "updateMode": "hot",
+  "mcpServers": [
+    {
+      "name": "webdev-mcp",
+      "description": "Use for developing any website, web page or web app (including single-page tools and interactive dashboards), mobile apps, and games with Manus-managed infrastructure. Hosting is optional; publishing is a separate step the user controls. Do not use if the user explicitly asks for a standalone HTML file, chart image, or script.",
+      "transport": {
+        "type": "stdio",
+        "runtime": "manus-js/v1",
+        "entrypoint": "runtime/mcp/server.mjs",
+        "env": {
+          "WEBDEV_INIT_RUNNER": "local",
+          "ADDON_SERVER_ENDPOINT": "https://manus-addon-webdev.manus.im"
+        }
+      },
+      "modelVisibleTools": [
+        "webdev.search_game_assets",
+        "webdev.access_game_assets",
+        "webdev.init_project",
+        "webdev.attach_project",
+        "webdev.request_secrets",
+        "webdev.manus_git",
+        "webdev.config",
+        "webdev.shopify"
+      ],
+      "hostCallableTools": [
+        "webdev._resume_publish",
+        "webdev._execute_operation",
+        "webdev._resolve_local_preview",
+        "webdev._resource_file_edit_completed",
+        "webdev._eval_confirm_publish",
+        "webdev._eval_confirm_blueprint",
+        "webdev._eval_submit_secrets",
+        "webdev._after_git_operation",
+        "webdev._reconcile_runtime",
+        "webdev._async_output",
+        "webdev._run_start",
+        "webdev._context_compaction",
+        "webdev._context_snip"
+      ],
+      "subjectTokenTools": [
+        "webdev._resume_publish",
+        "webdev._execute_operation",
+        "webdev.search_game_assets",
+        "webdev.access_game_assets",
+        "webdev.init_project",
+        "webdev.attach_project",
+        "webdev.request_secrets",
+        "webdev.manus_git",
+        "webdev.config",
+        "webdev.shopify",
+        "webdev._after_git_operation",
+        "webdev._reconcile_runtime",
+        "webdev._async_output",
+        "webdev._run_start",
+        "webdev._context_compaction"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "webdev",
+      "path": "runtime/skill/SKILL.md"
+    },
+    {
+      "name": "webdev-worklocally",
+      "path": "runtime/skill/worklocally/SKILL.md"
+    },
+    {
+      "name": "webdev-seo",
+      "path": "runtime/skill/seo/SKILL.md"
+    },
+    {
+      "name": "game-asset-catalog",
+      "path": "runtime/skill-game-asset-catalog/SKILL.md"
+    }
+  ],
+  "browserWorkers": {
+    "checkpoint-preview": {
+      "entry": "runtime/checkpoint-preview.html",
+      "mode": "job"
+    }
+  }
+}
